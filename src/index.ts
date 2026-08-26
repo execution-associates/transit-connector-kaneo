@@ -116,6 +116,10 @@ async function webhook(ctx: ConnectorCtx, request: Request): Promise<Response> {
   return Response.json({ status: result.status });
 }
 
+async function start(ctx: ConnectorCtx): Promise<void> {
+  ctx.setStatus({ state: "webhook" });
+}
+
 async function postReply(ctx: ConnectorCtx, request: ReplyRequest): Promise<void> {
   const taskID = request.event.meta?.task_id;
   if (!taskID) throw new Error("Kaneo event has no task_id");
@@ -153,6 +157,7 @@ const kaneo = {
     { key: "bot_actor", label: "Bot actor" },
     { key: "instructions", label: "Agent instructions" },
   ],
+  start,
   webhook,
   postReply,
 } satisfies Connector;
